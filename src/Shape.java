@@ -1,9 +1,10 @@
 // Shape.java
-// Abstraction: Abstract class defines common interface but hides implementation details
+// Base class for all shapes. Enforces a common interface (area + price) while
+// keeping position fields private — subclasses only inherit color and the two
+// abstract methods they must implement.
 public abstract class Shape {
-    // Encapsulation: Protected/private fields with controlled access
-    protected String color;
-    private double x, y;
+    protected String color; // visible to subclasses for price logic
+    private double x, y;   // position is stored but not exposed
 
     public Shape(String color, double x, double y) {
         this.color = color;
@@ -11,11 +12,13 @@ public abstract class Shape {
         this.y = y;
     }
 
-    // Abstraction: Abstract methods force subclasses to provide implementation
+    // Every concrete shape must supply its own area formula.
     public abstract double calculateArea();
+
+    // Every concrete shape must supply its own pricing rule.
     public abstract double calculatePrice();
 
-    // Encapsulation: Public getter method controls access to private field
+    // Returns the shape's color, used by Main when logging results.
     public String getColor() {
         return color;
     }

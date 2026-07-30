@@ -1,5 +1,8 @@
 import java.util.Scanner;
 
+// Factory that centralises shape construction and input validation.
+// Callers pass the shape type and color; this class handles all
+// dimension prompts and returns the ready-to-use Shape object (or null on error).
 public class ShapeFactory {
     public static Shape createShape(String shapeType, String color, Scanner scanner) {
         try {
@@ -22,11 +25,11 @@ public class ShapeFactory {
         return null;
     }
 
-    // Input validation for double values
+    // Loops until the user enters a valid decimal number, discarding bad tokens each time.
     private static double validateDoubleInput(Scanner scanner) {
         while (!scanner.hasNextDouble()) {
             System.out.println("Invalid input! Please enter a number.");
-            scanner.next(); // Clear invalid input
+            scanner.next(); // discard the non-numeric token
         }
         return scanner.nextDouble();
     }

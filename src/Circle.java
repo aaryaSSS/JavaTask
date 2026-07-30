@@ -1,5 +1,6 @@
 // Circle.java
-// Inheritance: Circle inherits from Shape class
+// Represents a circle shape. Extends Shape and provides circle-specific
+// area and pricing calculations.
 public class Circle extends Shape {
     private double radius;
 
@@ -8,13 +9,13 @@ public class Circle extends Shape {
         this.radius = radius;
     }
 
-    // Polymorphism: Override parent class method with specific implementation
+    // Area = π * r²
     @Override
     public double calculateArea() {
         return Math.PI * radius * radius;
     }
 
-    // Polymorphism: Different price calculation for Circle
+    // Base price is $100 per unit area; red circles carry a 50% surcharge.
     @Override
     public double calculatePrice() {
         double basePrice = 100 * calculateArea();
