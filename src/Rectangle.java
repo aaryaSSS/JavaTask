@@ -1,6 +1,7 @@
 
 // Rectangle.java
-// Inheritance: Rectangle inherits from Shape class
+// Represents a rectangle shape. Extends Shape and provides rectangle-specific
+// area and pricing calculations.
 public class Rectangle extends Shape {
     private double width;
     private double height;
@@ -11,13 +12,13 @@ public class Rectangle extends Shape {
         this.height = height;
     }
 
-    // Polymorphism: Override parent class method with specific implementation
+    // Area = width * height
     @Override
     public double calculateArea() {
         return width * height;
     }
 
-    // Polymorphism: Different price calculation for Rectangle
+    // Base price is $80 per unit area; blue rectangles carry a 30% surcharge.
     @Override
     public double calculatePrice() {
         double basePrice = 80 * calculateArea();
